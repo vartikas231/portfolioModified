@@ -90,7 +90,6 @@ const ExperiencesAdmin = () => {
     <div className="admin-experience-container">
       <div className="admin-experience-form">
         <form onSubmit={handleSubmit}>
-          <h4 className="form-title">Experience Component</h4>
           <input type="text" name="role" placeholder="Role" onChange={onChangeExperience} value={experience.role} required />
           <input type="text" name="company" placeholder="Company" onChange={onChangeExperience} value={experience.company} required />
           <input type="text" name="duration" placeholder="Duration" onChange={onChangeExperience} value={experience.duration} required />

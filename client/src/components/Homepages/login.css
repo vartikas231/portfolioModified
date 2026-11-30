@@ -1,5 +1,5 @@
 .login-page {
-   background: white;
+   background: #000;
    padding: 40px;
    min-height: 75vh;
    display: flex;
@@ -15,16 +15,18 @@
 .login-title {
    text-align: center;
    padding-bottom: 20px;
-   color: #424242;
+   color: var(--accent-color, #9b59d1);
    letter-spacing: 0.1rem;
    font-size: 24px;
    font-weight: bold;
+   font-style: italic;
 }
 
 .login-form-container {
-   background-color: #f9f9f9;
-   border-radius: 8px;
-   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+   background-color: rgba(10, 10, 15, 0.4);
+   border: 1px solid rgba(155, 89, 209, 0.3);
+   border-radius: 10px;
+   box-shadow: 0 0 15px rgba(155, 89, 209, 0.1);
 }
 
 .login-form {
@@ -37,29 +39,31 @@
    margin-bottom: 15px;
    text-align: center;
    letter-spacing: 0.1rem;
-   color: #ff4444;
+   color: #ff5a7a;
    font-size: 14px;
 }
 
 .login-label {
    margin-bottom: 5px;
    letter-spacing: 0.1rem;
-   color: #555;
+   color: var(--text-secondary, #b8b8ff);
    font-size: 14px;
 }
 
 .login-input {
    padding: 10px;
-   border: 1px solid #ddd;
-   border-radius: 4px;
+   background: rgba(0, 0, 0, 0.4);
+   color: var(--text-primary, #f8f8ff);
+   border: 1px solid rgba(155, 89, 209, 0.3);
+   border-radius: 6px;
    outline: none;
    margin-bottom: 15px;
    font-size: 16px;
 }
 
 .login-input:focus {
-   border-color: rgb(19, 126, 233);
-   box-shadow: 0 0 5px rgba(19, 126, 233, 0.2);
+   border-color: var(--accent-color, #9b59d1);
+   box-shadow: 0 0 8px rgba(155, 89, 209, 0.25);
 }
 
 .login-button-container {
@@ -74,9 +78,9 @@
    flex: 1;
    margin: 0 5px;
    padding: 10px;
-   background: rgb(19, 126, 233);
+   background: var(--accent-color, #9b59d1);
    border: none;
-   border-radius: 4px;
+   border-radius: 6px;
    cursor: pointer;
    color: white;
    font-size: 16px;
@@ -86,24 +90,24 @@
 
 .login-submit-btn:hover,
 .login-home-btn:hover {
-   background: rgb(0, 115, 231);
+   background: var(--hover-color, #bd93f9);
 }
 
 .login-toggle-form {
    margin-top: 20px;
    text-align: center;
    font-size: 14px;
-   color: #555;
+   color: var(--text-secondary, #b8b8ff);
 }
 
 .login-toggle-link {
-   color: rgb(19, 126, 233);
+   color: var(--accent-color, #9b59d1);
    cursor: pointer;
    text-decoration: underline;
 }
 
 .login-toggle-link:hover {
-   color: rgb(0, 115, 231);
+   color: var(--hover-color, #bd93f9);
 }
 
 @media (max-width: 480px) {

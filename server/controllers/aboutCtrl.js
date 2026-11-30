@@ -2,8 +2,12 @@ const aboutSchema = require("../middlewares/models/aboutModel");
 
 // ...........get about user.............
 exports.getAbout = async (req, res) => {
-  const about = await aboutSchema.find();
-  res.json(about);
+  try {
+    const about = await aboutSchema.find();
+    res.json(about);
+  } catch (error) {
+    res.status(500).json({ msg: `server issue` });
+  }
 };
 
 // ...........add about user.............
@@ -52,8 +56,10 @@ exports.updateAbout = async (req, res) => {
 
 // ...........delete specific user.............
 exports.delAbout = async (req, res) => {
-  const about = await aboutSchema.findByIdAndDelete(req.params.id)
-
-  about;
-  res.json({ msg: "Item deleted" });
+  try {
+    await aboutSchema.findByIdAndDelete(req.params.id);
+    res.json({ msg: "Item deleted" });
+  } catch (error) {
+    res.status(500).json({ msg: `server issue` });
+  }
 };

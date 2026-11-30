@@ -91,7 +91,6 @@ const AboutAdmin = () => {
       {/* Form Section */}
       <div className="same-form">
         <form onSubmit={handleSubmit}>
-          <h4>About Component</h4>
           <label htmlFor="about">About</label>
           <input
             id="about"

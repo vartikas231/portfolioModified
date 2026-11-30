@@ -9,6 +9,7 @@ import EditAbout from "./components/editComponents/EditAbout";
 import EditEducation from "./components/editComponents/EditEducation";
 import EditProjects from "./components/editComponents/EditProjects";
 import EditExperience from "./components/editComponents/EditExperience";
+import EditSkill from "./components/editComponents/EditSkill";
 import { Route, Routes, Navigate } from "react-router-dom";
 import { DataContext } from './components/context/GlobalContext';
 
@@ -78,13 +79,22 @@ const App = () => {
           } 
         />
 
-        <Route 
-          path="/editExperience/:id" 
+        <Route
+          path="/editExperience/:id"
           element={
             <ProtectedRoute>
               <EditExperience />
             </ProtectedRoute>
-          } 
+          }
+        />
+
+        <Route
+          path="/editSkill/:id"
+          element={
+            <ProtectedRoute>
+              <EditSkill />
+            </ProtectedRoute>
+          }
         />
 
 

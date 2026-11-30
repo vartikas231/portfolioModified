@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import API_BASE_URL from "../../apiConfig";
+import "./edit.css";
 
 
 const EditEducation = () => {
@@ -38,7 +39,7 @@ const EditEducation = () => {
 
       setMessage('Education updated successfully');
       setTimeout(() => {
-        navigate('/');
+        navigate('/admin');
       }, 2000);
     } catch (error) {
       console.error('Error updating education:', error);
@@ -49,45 +50,36 @@ const EditEducation = () => {
   };
 
   return (
-    <div className="edit-education">
-      <h1 className="title">Edit Education</h1>
-      <div className="form-container">
-        <form onSubmit={handleSubmit} className="education-form">
-          <label htmlFor="education">Education</label>
-          <input
-            type="text"
-            id="education"
-            value={education || ''}
-            onChange={(e) => setEducation(e.target.value)}
-            placeholder="Enter your education"
-            required
-            disabled={isLoading}
-          />
-          <div className="button-group">
-            <button 
-              type="submit" 
-              className="submit-btn"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Updating...' : 'Update Education'}
-            </button>
-            <button
-              type="button"
-              className="cancel-btn"
-              onClick={() => navigate('/')}
-              disabled={isLoading}
-            >
-              Cancel
-            </button>
+    <div className="edit">
+      <div className="main-container">
+        <div className="same-component">
+          <div className="same-form">
+            <form onSubmit={handleSubmit}>
+              <h3 className="updated">{message}</h3>
+              <label htmlFor="education">Education</label>
+              <input
+                type="text"
+                id="education"
+                value={education || ''}
+                onChange={(e) => setEducation(e.target.value)}
+                placeholder="Enter your education"
+                required
+                disabled={isLoading}
+              />
+              <div className="btns">
+                <button type="submit" disabled={isLoading}>
+                  {isLoading ? 'Updating...' : 'Update Item'}
+                </button>
+                <Link to="/admin">
+                  <button type="button" className="cancel-btn" disabled={isLoading}>
+                    Cancel
+                  </button>
+                </Link>
+              </div>
+            </form>
           </div>
-        </form>
-      </div>
-
-      {message && (
-        <div className={`message-alert ${message.includes('Error') ? 'error' : 'success'}`}>
-          {message}
         </div>
-      )}
+      </div>
     </div>
   );
 };

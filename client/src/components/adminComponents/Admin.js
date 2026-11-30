@@ -5,6 +5,8 @@ import AboutAdmin from './AboutAdmin'
 import ExperiencesAdmin from "./ExperiencesAdmin";
 import ProjectsAdmin from "./ProjectsAdmin";
 import EducationAdmin from "./EducationAdmin";
+import SkillsAdmin from "./SkillsAdmin";
+import LayoutAdmin from "./LayoutAdmin";
 
 
 
@@ -14,17 +16,38 @@ const Admin = () => {
     <br/>
       <h2 className="title">Admin</h2>
       <div className="admin-center">
-        
-        
+
+        {/* page order */}
+        <h4 className="admin-title">Page Order</h4>
+        <LayoutAdmin />
+
+        {/* end of page order */}
+        <br />
+        <br />
+
+        <hr style={{ border: "1px solid lightgray" }} />
+        <br />
+
         {/* about component */}
         <h4 className="admin-title">About Component</h4>
         <AboutAdmin />
-        
+
         {/* end of about component */}
         <br />
         <br />
-        
-        
+
+        <hr style={{ border: "1px solid lightgray" }} />
+        <br />
+
+        {/* skills component */}
+        <h4 className="admin-title">Skills Component</h4>
+        <SkillsAdmin />
+
+        {/* end of skills component */}
+        <br />
+        <br />
+
+
         <hr style={{ border: "1px solid lightgray" }} />
         <br />
 

@@ -78,11 +78,13 @@ const userCtrl = {
 
       jwt.verify(token,process.env.SECRET_KEY, async(err,verified)=>{
         if(err)return res.send(false)
-        const user=await userSchema.findById(verified.id)
-
-        if(!user)return res.send(false)
-        return res.send(true)
-
+        try {
+          const user=await userSchema.findById(verified.id)
+          if(!user)return res.send(false)
+          return res.send(true)
+        } catch (error) {
+          return res.status(500).json({ msg: error.message })
+        }
       })
     
     

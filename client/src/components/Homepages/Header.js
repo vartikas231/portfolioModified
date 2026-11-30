@@ -10,15 +10,15 @@ const Header = () => {
           <span className="prompt">$ whoami</span>
           <h1>Vartika Sharma</h1>
         </div>
+        <div className="cv">
+          <span>
+            <b>CV:</b>
+            <a href="/resume.pdf" target="_blank" rel="noreferrer" download>
+              <i className="fas fa-file-pdf"></i>
+            </a>
+          </span>
+        </div>
       </div>
-          <div className="cv">
-            <span>
-              <b>Cv:</b>
-              <a href="/#" target="_blank" rel="noreferrer">
-                <i className="fas fa-file-pdf"></i>
-              </a>
-            </span>
-          </div>
     </React.Fragment>
   );
 };

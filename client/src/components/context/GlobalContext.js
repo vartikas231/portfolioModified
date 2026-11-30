@@ -17,6 +17,8 @@ export const DataProvider = ({ children }) => {
   const [about, setAbout] = useState([]);
   const [education, setEducation] = useState([]);
   const [experience, setExperience] = useState([]);
+  const [skills, setSkills] = useState([]);
+  const [layout, setLayout] = useState(null);
 
   // Axios instance with default config
   const api = axios.create({
@@ -54,17 +56,21 @@ export const DataProvider = ({ children }) => {
     setError(null);
 
     try {
-      const [aboutRes, educationRes, projectRes, experienceRes] = await Promise.all([
+      const [aboutRes, educationRes, projectRes, experienceRes, skillsRes, layoutRes] = await Promise.all([
         api.get('/about'),
         api.get('/education'),
         api.get('/project'),
         api.get('/experience'),
+        api.get('/skills'),
+        api.get('/layout'),
       ]);
 
       setAbout(aboutRes.data);
       setEducation(educationRes.data);
       setProjects(projectRes.data);
       setExperience(experienceRes.data);
+      setSkills(skillsRes.data);
+      setLayout(layoutRes.data.order);
     } catch (err) {
       console.error('Data fetching failed:', err);
       setError(err.response?.data?.message || 'Failed to fetch data');
@@ -92,6 +98,14 @@ export const DataProvider = ({ children }) => {
         case 'experience':
           const { data: experienceData } = await api.get('/experience');
           setExperience(experienceData);
+          break;
+        case 'skills':
+          const { data: skillsData } = await api.get('/skills');
+          setSkills(skillsData);
+          break;
+        case 'layout':
+          const { data: layoutData } = await api.get('/layout');
+          setLayout(layoutData.order);
           break;
         default:
           await fetchData();
@@ -122,6 +136,8 @@ export const DataProvider = ({ children }) => {
     about: [about, setAbout],
     education: [education, setEducation],
     experience: [experience, setExperience],
+    skills: [skills, setSkills],
+    layout: [layout, setLayout],
     isLogin: [isLogin, setIsLogin],
     projects: [projects, setProjects],
     isLoading: [isLoading, setIsLoading],

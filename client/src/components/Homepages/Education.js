@@ -14,7 +14,7 @@ const Education = () => {
         <div className="education-center">
           {education.map((item, index) => (
             <div className="single-education" key={item._id}>
-              <div className="education-indicator">{index + 1}</div>
+              <div className="education-indicator">{String(index + 1).padStart(2, '0')}</div>
               <div className="education-content">
                 <div className="education-header">
                   <span className="education-title">{item.education}</span>

@@ -42,6 +42,8 @@ app.use('/', require("./routes/aboutRoute"));
 app.use('/', require("./routes/educRoute"));
 app.use('/', require("./routes/experienceRoute"));
 app.use('/', require("./routes/projectRoute"));
+app.use('/', require("./routes/skillsRoute"));
+app.use('/', require("./routes/layoutRoute"));
 app.use('/', require("./routes/upload"));
 
 

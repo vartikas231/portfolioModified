@@ -11,6 +11,7 @@ body {
   overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
+  padding-top: 70px;
 }
 
 .main-container,
@@ -25,14 +26,14 @@ body {
 .title {
   letter-spacing: 0.1rem;
   font-style: italic;
-  border-bottom: 0.2px solid #74b1d9;
-  color: #4a9dd3;
+  border-bottom: 1px solid rgba(155, 89, 209, 0.3);
+  color: var(--accent-color, #9b59d1);
   margin: 0;
   margin-bottom: 20px;
-  max-width: 100%;  /* Allow it to take full width of its container */
-  font-size: 1.4rem;
-  text-align: left;
-  padding-bottom: 5px;
+  max-width: 100%;
+  font-size: 1.8rem;
+  text-align: center;
+  padding-bottom: 10px;
 }
 
 li {
@@ -132,6 +133,7 @@ a {
 }
 
 .about-info {
+  position: relative;
   background: rgba(10, 10, 15, 0.4); /* Very subtle dark overlay */
   padding: 20px;
   border-radius: 8px;
@@ -140,13 +142,13 @@ a {
 }
 
 .about-info p {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--text-primary); /* Bright, clear text */
-  line-height: 1.6;
+  line-height: 1.8;
   margin-bottom: 15px;
-  font-family: 'Roboto Mono', 'Courier New', monospace;
-  letter-spacing: 0.02em;
-  text-shadow: 0 0 1px rgba(255, 255, 255, 0.1); /* Subtle text glow */
+  max-width: 68ch;
+  font-family: 'Inter', -apple-system, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 /* Tech-inspired decorative elements with enhanced visibility */
@@ -225,7 +227,8 @@ a {
 .edu-admin-title {
   text-align: center;
   margin-bottom: 30px;
-  color: #333;
+  color: var(--accent-color, #9b59d1);
+  font-style: italic;
 }
 
 /* Form styles */
@@ -240,30 +243,41 @@ a {
 }
 
 .edu-input-form label {
-  font-weight: bold;
-  color: #333;
+  font-weight: 500;
+  color: var(--text-secondary, #b8b8ff);
 }
 
 .edu-input-form input {
+  width: 100%;
+  box-sizing: border-box;
   padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text-primary, #f8f8ff);
+  border: 1px solid rgba(155, 89, 209, 0.3);
+  border-radius: 6px;
   font-size: 16px;
+}
+
+.edu-input-form input:focus {
+  outline: none;
+  border-color: var(--accent-color, #9b59d1);
+  box-shadow: 0 0 8px rgba(155, 89, 209, 0.25);
 }
 
 .edu-submit-button {
   padding: 12px 20px;
-  background-color: #007bff;
+  background-color: var(--accent-color, #9b59d1);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.3s;
   font-size: 16px;
+  width: fit-content;
 }
 
 .edu-submit-button:hover {
-  background-color: #0056b3;
+  background-color: var(--hover-color, #bd93f9);
 }
 
 /* Education items list */
@@ -280,14 +294,14 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  border: 1px solid #ddd;
+  background-color: rgba(10, 10, 15, 0.3);
+  border-radius: 6px;
+  border: 1px solid rgba(155, 89, 209, 0.25);
   transition: box-shadow 0.3s ease;
 }
 
 .edu-item-wrapper:hover {
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 0 10px rgba(155, 89, 209, 0.15);
 }
 
 .edu-item-content {
@@ -298,7 +312,7 @@ a {
 .edu-item-text {
   margin: 0;
   font-size: 16px;
-  color: #333;
+  color: var(--text-primary, #f8f8ff);
 }
 
 /* Action buttons container */
@@ -318,26 +332,26 @@ a {
 }
 
 .edu-edit-icon {
-  color: #007bff;
+  color: var(--accent-color, #9b59d1);
   font-size: 1.1rem;
   cursor: pointer;
   transition: color 0.3s;
 }
 
 .edu-edit-icon:hover {
-  color: #0056b3;
+  color: var(--hover-color, #bd93f9);
 }
 
 /* Delete icon styles */
 .edu-delete-icon {
-  color: #dc3545;
+  color: #ff5a7a;
   font-size: 1.1rem;
   cursor: pointer;
   transition: color 0.3s;
 }
 
 .edu-delete-icon:hover {
-  color: #c82333;
+  color: #ff7a94;
 }
 
 /* Alert message styles */
@@ -346,18 +360,18 @@ a {
   bottom: 20px;
   right: 20px;
   padding: 12px 24px;
-  border-radius: 4px;
+  border-radius: 6px;
   animation: eduFadeIn 0.3s ease-in;
   z-index: 1000;
 }
 
 .edu-success {
-  background-color: #28a745;
+  background-color: #2fae6b;
   color: white;
 }
 
 .edu-error {
-  background-color: #dc3545;
+  background-color: #ff5a7a;
   color: white;
 }
 
@@ -598,6 +612,29 @@ a {
 /* .........................end of project................... */
 
 
+
+/* .........................skills........................... */
+
+.skills-center {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skill-category-title {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* .........................end of skills.................... */
 
 /*...........................experience...................... */
 

@@ -7,15 +7,18 @@ const Footer = () => {
         <div className="vs-footer-section">
           <h3 className="vs-footer-title">Connect</h3>
           <div className="vs-footer-social-links">
-            <a href="/#" className="vs-footer-social-link" aria-label="Instagram">
-              <i className="fab fa-instagram"></i>
+            <a
+              href="https://wa.me/917018753282"
+              className="vs-footer-social-link"
+              aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fab fa-whatsapp"></i>
             </a>
-            <a href="/#" className="vs-footer-social-link" aria-label="Facebook">
-              <i className="fab fa-facebook"></i>
-            </a>
-            <a 
-              href="https://www.linkedin.com/in/vartika-sharma-b41670204/" 
-              className="vs-footer-social-link" 
+            <a
+              href="https://www.linkedin.com/in/vartika-sharma-b41670204/"
+              className="vs-footer-social-link"
               aria-label="LinkedIn"
               target="_blank"
               rel="noopener noreferrer"

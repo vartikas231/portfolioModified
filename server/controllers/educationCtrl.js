@@ -3,22 +3,12 @@ const educationSchema=require('../middlewares/models/educationModel')
 
 // ...........get about user.............
 exports.getEducation = async (req, res) => {
-  // first way
-  const education = await educationSchema.find();
-  res.json(education);
-
-  // second way
-  // aboutSchema.find()
-  // .then(about=>res.json(about))
-  // .catch(err=>res.status(500).json(`error:${err}`))
-
-  // third way
-  // try {
-  //   res.json(about);
-
-  // } catch (error) {
-  //   err=>res.status(500).json(`error:${err}`)
-  // }
+  try {
+    const education = await educationSchema.find();
+    res.json(education);
+  } catch (error) {
+    res.status(500).json({ msg: `server issue` });
+  }
 };
 
 // ...........add about user.............
@@ -104,7 +94,10 @@ exports.updateEducation = async (req, res) => {
 
 // ...........delete specific user.............
 exports.delEducation = async (req, res) => {
-  const education = await educationSchema.findByIdAndDelete(req.params.id);
-
-  res.json({ msg: "education deleted" });
+  try {
+    await educationSchema.findByIdAndDelete(req.params.id);
+    res.json({ msg: "education deleted" });
+  } catch (error) {
+    res.status(500).json({ msg: `server issue` });
+  }
 };

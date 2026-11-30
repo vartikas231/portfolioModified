@@ -138,7 +138,7 @@ const EditProjects = () => {
   return (
     <div className="edit">
       <div className="main-container">
-        <div className="same-container">
+        <div className="same-component">
           <div className="same-form">
             <form onSubmit={handleSubmit}>
               {message && <h3 className="updated">{message}</h3>}
