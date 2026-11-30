@@ -9,7 +9,7 @@ const Education = () => {
   return (
     <div className="main-container">
       <div className="education">
-        <h2 className="title">Education</h2>
+        <h2 className="title">Education & Certifications</h2>
 
         <div className="education-center">
           {education.map((item, index) => (

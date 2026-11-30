@@ -7,6 +7,7 @@ const Header = () => {
       <div className="header">
         <div className="animated-background"></div>
         <div className="fullname">
+          <span className="prompt">$ whoami</span>
           <h1>Vartika Sharma</h1>
         </div>
       </div>
