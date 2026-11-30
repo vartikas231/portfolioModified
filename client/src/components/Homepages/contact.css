@@ -16,7 +16,7 @@
 }
 
 .contactForm-center {
-    background: rgba(10, 10, 15, 0.2);
+    background: var(--card-bg);
     border-radius: 8px;
     padding: 20px;
     backdrop-filter: blur(10px);
@@ -30,7 +30,7 @@
 
 .contact-form form p {
     text-align: center;
-    color: #4CAF50;
+    color: var(--success-color);
     font-size: 0.9rem;
     margin-bottom: 10px;
 }
@@ -45,8 +45,8 @@
 .contact-form form input,
 .contact-form form textarea {
     padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
     border-radius: 4px;
     font-size: 0.9rem;
     color: var(--text-primary);
@@ -62,8 +62,7 @@
 .contact-form form textarea:focus {
     border-color: var(--accent-color);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(155, 89, 209, 0.2);
-    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2);
 }
 
 .send-btn {
@@ -89,7 +88,7 @@
 }
 
 .send-btn button:hover {
-    background-color: rgba(155, 89, 209, 0.8);
+    background-color: var(--hover-color);
     transform: translateY(-1px);
 }
 
@@ -101,7 +100,8 @@
 /* Placeholder styles */
 .contact-form form input::placeholder,
 .contact-form form textarea::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-secondary);
+    opacity: 0.7;
 }
 
 @media screen and (max-width: 768px) {

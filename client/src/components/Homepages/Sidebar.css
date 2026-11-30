@@ -1,0 +1,226 @@
+/* ===== layout wrapper (used by Main.js) ===== */
+.site-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content-column {
+  min-width: 0;
+}
+
+@media screen and (min-width: 1024px) {
+  .site-layout {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    flex: 0 0 42%;
+    max-width: 480px;
+  }
+
+  .content-column {
+    flex: 1;
+  }
+}
+
+/* ===== mobile top bar ===== */
+.sidebar-mobile-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
+}
+
+.sidebar-logo {
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ===== sidebar content (shared mobile + desktop) ===== */
+.sidebar-inner {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-inner.open {
+  max-height: 2000px;
+}
+
+.sidebar-top,
+.sidebar-bottom {
+  padding: 1.5rem 20px;
+}
+
+.sidebar-intro {
+  margin-bottom: 2rem;
+}
+
+.sidebar-intro .prompt {
+  display: block;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  color: var(--accent-color);
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
+}
+
+.sidebar-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Crect x='2' y='2' width='22' height='22' rx='6' fill='%2318181b' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 13 13, pointer;
+}
+
+.sidebar-tagline {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 32ch;
+}
+
+.sidebar-resume-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 8px 16px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  color: var(--accent-color);
+  font-size: 0.85rem;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  transition: all 0.2s ease;
+}
+
+.sidebar-resume-link:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== nav: line + label mechanic ===== */
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+
+.nav-indicator {
+  display: inline-block;
+  height: 1px;
+  width: 2rem;
+  background: var(--text-secondary);
+  opacity: 0.5;
+  margin-right: 1rem;
+  transition: width 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.sidebar-nav-link:hover .nav-indicator,
+.sidebar-nav-link.active .nav-indicator {
+  width: 4rem;
+  background: var(--text-primary);
+  opacity: 1;
+}
+
+.sidebar-nav-link:hover .nav-text,
+.sidebar-nav-link.active .nav-text {
+  color: var(--text-primary);
+}
+
+/* ===== bottom: socials + utility links ===== */
+.sidebar-social-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.sidebar-social-links a {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  transition: color 0.2s ease;
+}
+
+.sidebar-social-links a:hover {
+  color: var(--accent-color);
+}
+
+.sidebar-utility-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.sidebar-utility-links a,
+.sidebar-utility-links span {
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sidebar-utility-links a:hover,
+.sidebar-utility-links span:hover {
+  color: var(--accent-color);
+}
+
+/* ===== desktop: real sticky sidebar ===== */
+@media screen and (min-width: 1024px) {
+  .sidebar-mobile-bar {
+    display: none;
+  }
+
+  .sidebar-inner {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4rem 0;
+    background: transparent;
+    backdrop-filter: none;
+    overflow: visible;
+  }
+
+  .sidebar-top,
+  .sidebar-bottom {
+    padding: 0;
+  }
+}

@@ -15,15 +15,19 @@ exports.getLayout = async (req, res) => {
   }
 };
 
-// Update the section order
+// Update the section order and/or the active theme (partial updates allowed)
 exports.updateLayout = async (req, res) => {
-  const { order } = req.body;
+  const { order, theme } = req.body;
   try {
     let layout = await layoutSchema.findOne();
     if (!layout) {
-      layout = await layoutSchema.create({ order });
+      layout = await layoutSchema.create({
+        order: order || DEFAULT_ORDER,
+        theme: theme || "dark",
+      });
     } else {
-      layout.order = order;
+      if (order) layout.order = order;
+      if (theme) layout.theme = theme;
       await layout.save();
     }
     res.json({ msg: "Layout updated", layout });

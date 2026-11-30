@@ -1,4 +1,3 @@
-import Header from "./Header";
 import About from "./About";
 import Skills from "./Skills";
 import Projects from "./Projects";
@@ -10,6 +9,8 @@ import { Element } from "react-scroll";
 
 import Footer from "./Footer";
 import Education from "./Education";
+import Reveal from "./Reveal";
+import Sidebar from "./Sidebar";
 import { DataContext } from "../context/GlobalContext";
 
 const SECTION_COMPONENTS = {
@@ -30,22 +31,24 @@ const Main = () => {
   const order = Array.isArray(layout) && layout.length > 0 ? layout : DEFAULT_ORDER;
 
   return (
-    <div>
-      <Element name="home">
-        <Header />
-      </Element>
+    <div className="site-layout">
+      <Sidebar order={order} />
 
-      {order.map((key) => {
-        const SectionComponent = SECTION_COMPONENTS[key];
-        if (!SectionComponent) return null;
-        return (
-          <Element name={key} key={key}>
-            <SectionComponent />
-          </Element>
-        );
-      })}
+      <div className="content-column">
+        {order.map((key) => {
+          const SectionComponent = SECTION_COMPONENTS[key];
+          if (!SectionComponent) return null;
+          return (
+            <Element name={key} id={key} key={key}>
+              <Reveal>
+                <SectionComponent />
+              </Reveal>
+            </Element>
+          );
+        })}
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 };

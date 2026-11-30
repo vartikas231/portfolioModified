@@ -7,12 +7,12 @@
 }
 
 .projects-form-section {
-  background-color: rgba(10, 10, 15, 0.4);
-  border: 1px solid rgba(155, 89, 209, 0.3);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 2rem;
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 15px rgba(155, 89, 209, 0.1);
+  box-shadow: var(--card-shadow);
   width: 380px;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .projects-form-title {
-  color: var(--accent-color, #9b59d1);
+  color: var(--accent-color);
   text-align: center;
   font-size: 1.3rem;
   font-style: italic;
@@ -39,7 +39,7 @@
   transform: translateX(-50%);
   width: 50px;
   height: 1px;
-  background: var(--accent-color, #9b59d1);
+  background: var(--accent-color);
   opacity: 0.5;
 }
 
@@ -53,9 +53,9 @@
 .projects-form-textarea {
   width: 100%;
   box-sizing: border-box;
-  background-color: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(155, 89, 209, 0.3);
-  color: var(--text-primary, #f8f8ff);
+  background-color: var(--input-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
   padding: 0.75rem;
   border-radius: 8px;
   font-family: 'Roboto Mono', 'Courier New', monospace;
@@ -71,12 +71,12 @@
 .projects-form-input:focus,
 .projects-form-textarea:focus {
   outline: none;
-  border-color: var(--accent-color, #9b59d1);
-  box-shadow: 0 0 8px rgba(155, 89, 209, 0.25);
+  border-color: var(--accent-color);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .projects-submit-btn {
-  background: var(--accent-color, #9b59d1);
+  background: var(--accent-color);
   color: white;
   border: none;
   padding: 0.75rem;
@@ -87,7 +87,7 @@
 }
 
 .projects-submit-btn:hover {
-  background: var(--hover-color, #bd93f9);
+  background: var(--hover-color);
 }
 
 .projects-list-section {
@@ -96,7 +96,7 @@
 }
 
 .projects-section-title {
-  color: var(--accent-color, #9b59d1);
+  color: var(--accent-color);
   font-style: italic;
   margin-bottom: 1rem;
 }
@@ -109,18 +109,17 @@
 
 .projects-card {
   position: relative;
-  background-color: rgba(10, 10, 15, 0.4);
-  border: 1px solid rgba(155, 89, 209, 0.3);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   overflow: hidden;
   backdrop-filter: blur(5px);
-  box-shadow: 0 0 15px rgba(155, 89, 209, 0.1);
-  position: relative;
+  box-shadow: var(--card-shadow);
   transition: box-shadow 0.3s ease;
 }
 
 .projects-card:hover {
-  box-shadow: 0 0 20px rgba(155, 89, 209, 0.25);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .projects-card-actions {
@@ -134,9 +133,9 @@
 
 .projects-edit-btn,
 .projects-delete-btn {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(var(--accent-rgb), 0.15);
   border: none;
-  color: var(--text-primary, #f8f8ff);
+  color: var(--text-primary);
   padding: 0.5rem;
   border-radius: 50%;
   cursor: pointer;
@@ -144,11 +143,13 @@
 }
 
 .projects-edit-btn:hover {
-  background-color: var(--accent-color, #9b59d1);
+  background-color: var(--accent-color);
+  color: #fff;
 }
 
 .projects-delete-btn:hover {
-  background-color: #ff5a7a;
+  background-color: var(--danger-color);
+  color: #fff;
 }
 
 .projects-card-image img {
@@ -162,19 +163,19 @@
 }
 
 .projects-title {
-  color: var(--text-primary, #f8f8ff);
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
 }
 
 .projects-title::before {
   content: '// ';
-  color: var(--accent-color, #9b59d1);
+  color: var(--accent-color);
   opacity: 0.8;
 }
 
 .projects-description {
-  color: var(--text-secondary, #b8b8ff);
+  color: var(--text-secondary);
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
@@ -183,17 +184,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent-color, #9b59d1);
+  color: var(--accent-color);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .projects-view-btn:hover {
-  color: var(--hover-color, #bd93f9);
+  color: var(--hover-color);
 }
 
 .projects-no-projects {
-  color: var(--text-secondary, #b8b8ff);
+  color: var(--text-secondary);
   text-align: center;
   margin-top: 2rem;
   font-family: 'Roboto Mono', 'Courier New', monospace;
@@ -213,7 +214,7 @@
 }
 
 .projects-remove-image-btn {
-  background: #ff5a7a;
+  background: var(--danger-color);
   border: none;
   color: #fff;
   padding: 6px 12px;

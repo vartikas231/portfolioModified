@@ -19,6 +19,7 @@ export const DataProvider = ({ children }) => {
   const [experience, setExperience] = useState([]);
   const [skills, setSkills] = useState([]);
   const [layout, setLayout] = useState(null);
+  const [theme, setTheme] = useState("dark");
 
   // Axios instance with default config
   const api = axios.create({
@@ -71,6 +72,7 @@ export const DataProvider = ({ children }) => {
       setExperience(experienceRes.data);
       setSkills(skillsRes.data);
       setLayout(layoutRes.data.order);
+      setTheme(layoutRes.data.theme || "dark");
     } catch (err) {
       console.error('Data fetching failed:', err);
       setError(err.response?.data?.message || 'Failed to fetch data');
@@ -106,6 +108,7 @@ export const DataProvider = ({ children }) => {
         case 'layout':
           const { data: layoutData } = await api.get('/layout');
           setLayout(layoutData.order);
+          setTheme(layoutData.theme || "dark");
           break;
         default:
           await fetchData();
@@ -126,6 +129,11 @@ export const DataProvider = ({ children }) => {
     initializeApp();
   }, [checkLogin, fetchData]);
 
+  // Apply the active theme to the document
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
   // Logout function
   const logout = () => {
     localStorage.clear();
@@ -138,6 +146,7 @@ export const DataProvider = ({ children }) => {
     experience: [experience, setExperience],
     skills: [skills, setSkills],
     layout: [layout, setLayout],
+    theme: [theme, setTheme],
     isLogin: [isLogin, setIsLogin],
     projects: [projects, setProjects],
     isLoading: [isLoading, setIsLoading],

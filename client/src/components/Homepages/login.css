@@ -1,5 +1,5 @@
 .login-page {
-   background: #000;
+   background: var(--bg-color);
    padding: 40px;
    min-height: 75vh;
    display: flex;
@@ -15,7 +15,7 @@
 .login-title {
    text-align: center;
    padding-bottom: 20px;
-   color: var(--accent-color, #9b59d1);
+   color: var(--accent-color);
    letter-spacing: 0.1rem;
    font-size: 24px;
    font-weight: bold;
@@ -23,10 +23,10 @@
 }
 
 .login-form-container {
-   background-color: rgba(10, 10, 15, 0.4);
-   border: 1px solid rgba(155, 89, 209, 0.3);
+   background-color: var(--card-bg);
+   border: 1px solid var(--card-border);
    border-radius: 10px;
-   box-shadow: 0 0 15px rgba(155, 89, 209, 0.1);
+   box-shadow: var(--card-shadow);
 }
 
 .login-form {
@@ -39,22 +39,22 @@
    margin-bottom: 15px;
    text-align: center;
    letter-spacing: 0.1rem;
-   color: #ff5a7a;
+   color: var(--danger-color);
    font-size: 14px;
 }
 
 .login-label {
    margin-bottom: 5px;
    letter-spacing: 0.1rem;
-   color: var(--text-secondary, #b8b8ff);
+   color: var(--text-secondary);
    font-size: 14px;
 }
 
 .login-input {
    padding: 10px;
-   background: rgba(0, 0, 0, 0.4);
-   color: var(--text-primary, #f8f8ff);
-   border: 1px solid rgba(155, 89, 209, 0.3);
+   background: var(--input-bg);
+   color: var(--text-primary);
+   border: 1px solid var(--card-border);
    border-radius: 6px;
    outline: none;
    margin-bottom: 15px;
@@ -62,8 +62,8 @@
 }
 
 .login-input:focus {
-   border-color: var(--accent-color, #9b59d1);
-   box-shadow: 0 0 8px rgba(155, 89, 209, 0.25);
+   border-color: var(--accent-color);
+   box-shadow: var(--card-shadow-hover);
 }
 
 .login-button-container {
@@ -78,7 +78,7 @@
    flex: 1;
    margin: 0 5px;
    padding: 10px;
-   background: var(--accent-color, #9b59d1);
+   background: var(--accent-color);
    border: none;
    border-radius: 6px;
    cursor: pointer;
@@ -90,24 +90,24 @@
 
 .login-submit-btn:hover,
 .login-home-btn:hover {
-   background: var(--hover-color, #bd93f9);
+   background: var(--hover-color);
 }
 
 .login-toggle-form {
    margin-top: 20px;
    text-align: center;
    font-size: 14px;
-   color: var(--text-secondary, #b8b8ff);
+   color: var(--text-secondary);
 }
 
 .login-toggle-link {
-   color: var(--accent-color, #9b59d1);
+   color: var(--accent-color);
    cursor: pointer;
    text-decoration: underline;
 }
 
 .login-toggle-link:hover {
-   color: var(--hover-color, #bd93f9);
+   color: var(--hover-color);
 }
 
 @media (max-width: 480px) {

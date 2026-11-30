@@ -5,9 +5,10 @@
   right: 0;
   height: 70px;
   z-index: 1000;
-  background: rgba(10, 10, 15, 0.85);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(155, 89, 209, 0.25);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
+  transition: background-color 0.3s ease;
 }
 
 .navbar-inner {
@@ -24,7 +25,7 @@
   font-family: 'Roboto Mono', 'Courier New', monospace;
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--accent-color, #9b59d1);
+  color: var(--accent-color);
   text-decoration: none;
   letter-spacing: 0.02em;
 }
@@ -33,7 +34,7 @@
   display: none;
   background: none;
   border: none;
-  color: var(--text-color, #e0e0ff);
+  color: var(--text-color);
   font-size: 1.3rem;
   cursor: pointer;
   padding: 8px;
@@ -55,21 +56,21 @@
   padding: 10px 14px;
   border-radius: 6px;
   text-decoration: none;
-  color: var(--text-color, #e0e0ff);
+  color: var(--text-color);
   font-size: 0.9rem;
   transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
 .navbar-links li a:hover {
-  background-color: rgba(155, 89, 209, 0.12);
-  color: var(--hover-color, #bd93f9);
+  background-color: rgba(var(--accent-rgb), 0.12);
+  color: var(--hover-color);
 }
 
 .navbar-divider {
   width: 1px;
   height: 22px;
-  background: rgba(155, 89, 209, 0.25);
+  background: rgba(var(--accent-rgb), 0.25);
   margin: 0 6px;
 }
 
@@ -87,9 +88,9 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: rgba(10, 10, 15, 0.97);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(155, 89, 209, 0.25);
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.25s ease;

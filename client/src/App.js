@@ -10,7 +10,7 @@ import EditEducation from "./components/editComponents/EditEducation";
 import EditProjects from "./components/editComponents/EditProjects";
 import EditExperience from "./components/editComponents/EditExperience";
 import EditSkill from "./components/editComponents/EditSkill";
-import { Route, Routes, Navigate } from "react-router-dom";
+import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 import { DataContext } from './components/context/GlobalContext';
 
 // Protected Route Component
@@ -28,10 +28,13 @@ const ProtectedRoute = ({ children }) => {
 const App = () => {
   const state = useContext(DataContext);
   const [isLogin] = state.isLogin;
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   return (
     <>
-      <Navbar />
+      {!isHome && <Navbar />}
+      <div className={isHome ? "" : "page-offset"}>
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<Main />} />
@@ -104,6 +107,7 @@ const App = () => {
           element={<Navigate to="/" replace />} 
         />
       </Routes>
+      </div>
     </>
   );
 };

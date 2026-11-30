@@ -7,6 +7,7 @@ import ProjectsAdmin from "./ProjectsAdmin";
 import EducationAdmin from "./EducationAdmin";
 import SkillsAdmin from "./SkillsAdmin";
 import LayoutAdmin from "./LayoutAdmin";
+import ThemeAdmin from "./ThemeAdmin";
 
 
 
@@ -16,6 +17,17 @@ const Admin = () => {
     <br/>
       <h2 className="title">Admin</h2>
       <div className="admin-center">
+
+        {/* theme */}
+        <h4 className="admin-title">Theme</h4>
+        <ThemeAdmin />
+
+        {/* end of theme */}
+        <br />
+        <br />
+
+        <hr style={{ border: "1px solid lightgray" }} />
+        <br />
 
         {/* page order */}
         <h4 className="admin-title">Page Order</h4>

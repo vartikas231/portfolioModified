@@ -1,6 +1,33 @@
 import React, { useContext } from 'react';
 import { DataContext } from "../context/GlobalContext";
 
+const ExperienceCard = ({ role, company, duration, description, skillsUsed, achievements }) => {
+  return (
+    <div className="single-experience">
+      <div className="experience-date">{duration}</div>
+      <div className="experience-main">
+        <div className="experience-header">
+          <div className="role">{role}</div>
+          <div className="company">{company}</div>
+        </div>
+        <div className="experience-content">
+          <p>{description}</p>
+        </div>
+        <div className="skills-used">
+          {skillsUsed.map((skill, index) => (
+            <span key={index} className="skill-tag">{skill}</span>
+          ))}
+        </div>
+        <ul className="achievements">
+          {achievements.map((achievement, index) => (
+            <li key={index}>{achievement}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
 const Experience = () => {
   const state = useContext(DataContext);
   const [experiences] = state.experience;
@@ -21,28 +48,15 @@ const Experience = () => {
       <div className="experience">
         <div className="experience-center">
           {experiences.map(({ _id, role, company, duration, description, skillsUsed, achievements }) => (
-            <div className="single-experience" key={_id}>
-              <div className="experience-header">
-                <div>
-                  <div className="role">{role}</div>
-                  <div className="company">{company}</div>
-                </div>
-                <div className="duration">{duration}</div>
-              </div>
-              <div className="experience-content">
-                <p>{description}</p>
-              </div>
-              <div className="skills-used">
-                {skillsUsed.map((skill, index) => (
-                  <span key={index} className="skill-tag">{skill}</span>
-                ))}
-              </div>
-              <ul className="achievements">
-                {achievements.map((achievement, index) => (
-                  <li key={index}>{achievement}</li>
-                ))}
-              </ul>
-            </div>
+            <ExperienceCard
+              key={_id}
+              role={role}
+              company={company}
+              duration={duration}
+              description={description}
+              skillsUsed={skillsUsed}
+              achievements={achievements}
+            />
           ))}
         </div>
       </div>
