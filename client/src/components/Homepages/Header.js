@@ -5,7 +5,11 @@ const Header = () => {
   return (
     <React.Fragment>
       <div className="header">
-          </div>
+        <div className="animated-background"></div>
+        <div className="fullname">
+          <h1>Vartika Sharma</h1>
+        </div>
+      </div>
           <div className="cv">
             <span>
               <b>Cv:</b>

@@ -103,13 +103,8 @@ const formSubmit=(e)=>{
                 <button type="submit">
                   Send
                   {bool ? (
-                    <b className="load">
-                      <img
-                        src=""
-                        alt=""
-                      />
-                    </b>
-                  ) : 
+                    <b className="load">Sending...</b>
+                  ) :
                     ""
                   }
                 </button>

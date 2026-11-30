@@ -16,8 +16,8 @@ var data=req.body;
         host: "smtp.mailtrap.io",
         port:465,
         auth:{
-            user:'vartika1064.be20@chitkarauniversity.edu.in',
-            pass:'@TEMP#45468521'
+            user: process.env.CONTACT_EMAIL,
+            pass: process.env.CONTACT_EMAIL_PASSWORD
         }
     });
 

@@ -37,16 +37,14 @@ exports.getAboutId = async (req, res) => {
 
 // ...........update about specific user.............
 exports.updateAbout = async (req, res) => {
-  // oneway
   const { about } = req.body;
   try {
-    
-    const newAbout = await aboutSchema.findByIdAndUpdate(req.params.id, {
-      about
-    });
-    let results = await newAbout.save();
-    await results;
-    res.json({ msg: "item updated" });
+    const updatedAbout = await aboutSchema.findByIdAndUpdate(
+      req.params.id,
+      { about },
+      { new: true }
+    );
+    res.json({ msg: "item updated", data: updatedAbout });
   } catch (error) {
     res.status(500).json({ msg: `server issue` });
   }

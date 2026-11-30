@@ -16,7 +16,7 @@ const auth = (req, res, next) => {
       next();
     })
   } catch (err) {
-    return res.state(400).json({ msg: err.message });
+    return res.status(400).json({ msg: err.message });
   }
 };
 

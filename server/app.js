@@ -3,8 +3,7 @@ const mongoose = require("mongoose");
 const express = require("express");
 const cors = require("cors");
 
-const PORT = process.env.PORT || 2000;
-// const PORT = 2000;
+const PORT = process.env.PORT || 2020;
 
 const fileUpload = require("express-fileupload");
 const path =require('path')

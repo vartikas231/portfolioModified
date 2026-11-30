@@ -42,24 +42,9 @@ const userCtrl = {
         }
 
         const isMatch=await bcrypt.compare(password,user.password);
-        // if(!isMatch){
-        //     return res.status(400).json({msg:"incorrect password"})
-        // }
-
-        // if login is successful
-
-
-
-        const payload={
-            id:user._id,
-            name:user.username
+        if(!isMatch){
+            return res.status(400).json({msg:"incorrect password"})
         }
-
-        // if (process.env.SECRET_KEY !== "undefined") {
-        //   console.log("It is set!");
-        // } else {
-        //   console.log("No set!");
-        // }
 
         const token = jwt.sign(
           {
@@ -67,7 +52,7 @@ const userCtrl = {
             name: user.username,
           },
           process.env.SECRET_KEY,
-          { expiresIn: "50000000000000h" }
+          { expiresIn: "7d" }
         );
         res.json({token})
 

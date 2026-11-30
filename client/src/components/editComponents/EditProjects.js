@@ -72,7 +72,7 @@ const EditProjects = () => {
       formData.append("file", file);
   
       setLoading(true);
-      const response = await axios.post("${API_BASE_URL}/upload", formData, {
+      const response = await axios.post(`${API_BASE_URL}/upload`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setImages(response.data);
@@ -88,7 +88,7 @@ const EditProjects = () => {
       if (!images.public_id) return;
       
       setLoading(true);
-      await axios.post("${API_BASE_URL}/destroy", { public_id: images.public_id });
+      await axios.post(`${API_BASE_URL}/destroy`, { public_id: images.public_id });
       setLoading(false);
       setImages(false);
     } catch (error) {
@@ -114,7 +114,7 @@ const EditProjects = () => {
       }
   
       setLoading(true);
-      const response = await axios.put(`${API_BASE_URL}/project/${id}`, {
+      const response = await axios.put(`${API_BASE_URL}/project/update/${id}`, {
         product_id: product.product_id,
         title: product.title,
         description: product.description,

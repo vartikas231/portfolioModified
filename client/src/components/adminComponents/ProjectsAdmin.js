@@ -37,8 +37,8 @@ const ProjectsAdmin = () => {
       }
 
       let formData = new FormData();
-      formData.append("files", file);
-      const res = await axios.post('/upload', formData, {
+      formData.append("file", file);
+      const res = await axios.post(`${API_BASE_URL}/upload`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
@@ -53,7 +53,7 @@ const ProjectsAdmin = () => {
   const handleDestroy = async () => {
     try {
       console.log("Destroying image with public_id:", images.public_id); // Debug log
-      await axios.post("/destroy", { public_id: images.public_id });
+      await axios.post(`${API_BASE_URL}/destroy`, { public_id: images.public_id });
       setImages(false);
     } catch (error) {
       console.log("Destroy error:", error.response.data.msg); // Debug log
@@ -74,7 +74,7 @@ const ProjectsAdmin = () => {
     try {
       console.log("Submitting product:", { ...product, images }); // Debug log
       
-      const res = await axios.post('${API_BASE_URL}/project', { ...product, images });
+      const res = await axios.post(`${API_BASE_URL}/project`, { ...product, images });
       console.log("Submit response:", res.data); // Debug log
       setMessage(res.data.msg);
       setTimeout(() => {
@@ -96,7 +96,7 @@ const ProjectsAdmin = () => {
   // Fetching the data
   const fetchProjects = async () => {
     try {
-      const res = await axios.get("${API_BASE_URL}/project");
+      const res = await axios.get(`${API_BASE_URL}/project`);
       console.log("Fetched project data:", res.data); // Debug log
 
       // Ensure that the response is an array

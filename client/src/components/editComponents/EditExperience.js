@@ -60,7 +60,7 @@ const EditExperience = () => {
             const response = await axios.put(`${API_BASE_URL}/experience/${id}`, updateData);
             
             if (response.data) {
-                navigate('/experiences-admin'); // Redirect after successful update
+                navigate('/admin');
             }
         } catch (error) {
             console.error("Error updating experience:", error);

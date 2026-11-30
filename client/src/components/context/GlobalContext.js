@@ -33,7 +33,7 @@ export const DataProvider = ({ children }) => {
     }
 
     try {
-      const { data } = await axios.get(`/user/verify`, {
+      const { data } = await api.get(`/user/verify`, {
         headers: { Authorization: token }
       });
       setIsLogin(data);

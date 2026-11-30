@@ -3,10 +3,6 @@ import { DataContext } from '../context/GlobalContext';
 
 const Projects = () => {
   const state = useContext(DataContext);
-  
-  // Add logging to understand the structure
-  console.log('Full state:', state);
-  console.log('Projects:', state.projects);
 
   // Defensive programming
   const projects = Array.isArray(state.projects) 
@@ -23,9 +19,6 @@ const Projects = () => {
             <div>No projects found</div>
           ) : (
             projects.map((item) => {
-              // Add additional checks
-              console.log('Current project item:', item);
-              
               return (
                 <div className="single-project" key={item._id}>
                   <div className="single-project-img">

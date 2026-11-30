@@ -84,16 +84,14 @@ exports.getEducationId = async (req, res) => {
 
 // ...........update education specific user.............
 exports.updateEducation = async (req, res) => {
-  // oneway
-   const { education } = req.body;
+  const { education } = req.body;
   try {
-   
-    const newEducation = await educationSchema.findByIdAndUpdate(req.params.id, {
-      education,
-    });
-    let results = await newEducation.save();
-    await results;
-    res.json({ msg: "Education updated" });
+    const updatedEducation = await educationSchema.findByIdAndUpdate(
+      req.params.id,
+      { education },
+      { new: true }
+    );
+    res.json({ msg: "Education updated", data: updatedEducation });
   } catch (error) {
     res.status(500).json({ msg: `server issue` });
   }
