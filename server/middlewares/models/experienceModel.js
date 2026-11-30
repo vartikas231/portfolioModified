@@ -13,6 +13,10 @@ const experienceSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  link: {
+    type: String,
+    required: false,
+  },
   description: {
     type: String,
     required: true,

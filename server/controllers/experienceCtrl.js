@@ -12,13 +12,14 @@ exports.getExperiences = async (req, res) => {
 
 // Add a new experience
 exports.addExperience = async (req, res) => {
-  const { role, company, duration, description, skillsUsed, achievements } = req.body;
+  const { role, company, duration, link, description, skillsUsed, achievements } = req.body;
 
   try {
     const newExperience = new experienceSchema({
       role,
       company,
       duration,
+      link,
       description,
       skillsUsed,
       achievements
@@ -46,7 +47,7 @@ exports.getExperienceById = async (req, res) => {
 
 // Update a specific experience
 exports.updateExperience = async (req, res) => {
-  const { role, company, duration, description, skillsUsed, achievements } = req.body;
+  const { role, company, duration, link, description, skillsUsed, achievements } = req.body;
   try {
     const updatedExperience = await experienceSchema.findByIdAndUpdate(
       req.params.id,
@@ -54,6 +55,7 @@ exports.updateExperience = async (req, res) => {
         role,
         company,
         duration,
+        link,
         description,
         skillsUsed,
         achievements

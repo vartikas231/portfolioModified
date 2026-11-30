@@ -11,6 +11,7 @@ const EditExperience = () => {
         role: "",
         company: "",
         duration: "",
+        link: "",
         description: "",
         skillsUsed: "",
         achievements: ""
@@ -24,11 +25,12 @@ const EditExperience = () => {
                 const data = response.data;
                 setExperience({
                     ...data,
-                    skillsUsed: Array.isArray(data.skillsUsed) 
-                        ? data.skillsUsed.join(', ') 
+                    link: data.link || '',
+                    skillsUsed: Array.isArray(data.skillsUsed)
+                        ? data.skillsUsed.join(', ')
                         : data.skillsUsed,
-                    achievements: Array.isArray(data.achievements) 
-                        ? data.achievements.join('\n') 
+                    achievements: Array.isArray(data.achievements)
+                        ? data.achievements.join('\n')
                         : data.achievements
                 });
             } catch (error) {
@@ -100,6 +102,13 @@ const EditExperience = () => {
                         onChange={handleChange}
                         placeholder="Duration"
                         required
+                    />
+                    <input
+                        type="url"
+                        name="link"
+                        value={experience.link}
+                        onChange={handleChange}
+                        placeholder="Company website (optional)"
                     />
                     <textarea
                         name="description"

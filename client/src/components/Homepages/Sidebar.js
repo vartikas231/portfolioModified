@@ -13,7 +13,6 @@ const SECTION_LABELS = {
   education: "Education",
   experience: "Experience",
   projects: "Projects",
-  contact: "Contact",
 };
 
 const Sidebar = ({ order }) => {
@@ -21,6 +20,10 @@ const Sidebar = ({ order }) => {
   const [isLogin, setIsLogin] = state.isLogin;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(order[0]);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const observerRef = useRef(null);
 
@@ -83,15 +86,20 @@ const Sidebar = ({ order }) => {
           <div className="sidebar-intro">
             <span className="prompt">$ whoami</span>
             <h1 className="sidebar-name">
-              <Typewriter
-                options={{
-                  strings: ["Vartika Sharma"],
-                  autoStart: true,
-                  loop: false,
-                  delay: 70,
-                  cursor: "_",
-                }}
-              />
+              {prefersReducedMotion ? (
+                "Vartika Sharma"
+              ) : (
+                <Typewriter
+                  options={{
+                    strings: ["Vartika Sharma"],
+                    autoStart: true,
+                    loop: true,
+                    delay: 70,
+                    deleteSpeed: 50,
+                    cursor: "_",
+                  }}
+                />
+              )}
             </h1>
             <p className="sidebar-tagline">
               Software Engineer building backend &amp; full-stack systems.
@@ -124,6 +132,12 @@ const Sidebar = ({ order }) => {
 
         <div className="sidebar-bottom">
           <div className="sidebar-social-links">
+            <a
+              href="mailto:vartikasharma592@gmail.com"
+              aria-label="Email"
+            >
+              <i className="fas fa-envelope"></i>
+            </a>
             <a
               href="https://wa.me/917018753282"
               aria-label="WhatsApp"

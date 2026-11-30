@@ -34,8 +34,6 @@ const Projects = () => {
   return (
     <div className="main-container">
       <div className="projects">
-        <h2 className="title">Projects</h2>
-
         <div className="projects-center">
           {projects.length === 0 ? (
             <div>No projects found</div>

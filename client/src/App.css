@@ -1,7 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+.page-section {
+  margin-bottom: 5rem;
+}
+
+.page-section:last-of-type {
+  margin-bottom: 2rem;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .cursor-glow {
+    display: none;
+  }
 }
 
 /* ===================== theme tokens ===================== */
@@ -55,6 +92,18 @@
 .spotlight-card {
   position: relative;
   overflow: hidden;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.spotlight-card:hover {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 .spotlight-glow {
@@ -174,15 +223,6 @@ a {
   animation: fadeIn 0.8s ease;
 }
 
-.about-info {
-  position: relative;
-  background: var(--card-bg);
-  padding: 20px;
-  border-radius: 8px;
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-}
-
 .about-info p {
   font-size: 1.05rem;
   color: var(--text-primary);
@@ -191,27 +231,6 @@ a {
   max-width: 68ch;
   font-family: 'Inter', -apple-system, sans-serif;
   letter-spacing: 0.01em;
-}
-
-/* Tech-inspired decorative elements */
-.about-info::before {
-  content: '<about>';
-  display: block;
-  font-family: 'Roboto Mono', monospace;
-  color: var(--accent-color);
-  font-size: 0.8rem;
-  margin-bottom: 10px;
-  opacity: 0.8;
-}
-
-.about-info::after {
-  content: '</about>';
-  display: block;
-  font-family: 'Roboto Mono', monospace;
-  color: var(--accent-color);
-  font-size: 0.8rem;
-  margin-top: 10px;
-  opacity: 0.8;
 }
 
 @keyframes fadeIn {
@@ -223,12 +242,6 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.about-info:hover {
-  box-shadow: var(--card-shadow-hover);
-  transition: all 0.3s ease;
-  background: var(--card-bg-hover);
 }
 
 .about-info p strong {
@@ -444,12 +457,10 @@ a {
 /* Project Card Styles */
 .single-project {
   display: flex;
-  background: var(--card-bg);
+  padding: 0;
   border-radius: 12px;
-  overflow: hidden;
   margin-bottom: 2rem;
   transition: all 0.3s ease;
-  box-shadow: var(--card-shadow);
 }
 
 /* Even numbered projects - Image on right */
@@ -464,7 +475,6 @@ a {
 
 .single-project:hover {
   transform: translateY(-5px);
-  box-shadow: var(--card-shadow-hover);
 }
 
 /* Image Styles */
@@ -714,6 +724,23 @@ a {
 .company {
   font-size: 0.95rem;
   color: var(--accent-color);
+}
+
+.company-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-color);
+  transition: color 0.2s ease;
+}
+
+.company-link:hover {
+  color: var(--hover-color);
+}
+
+.company-link .fa-external-link-alt {
+  font-size: 0.7rem;
+  opacity: 0.7;
 }
 
 .experience-content {

@@ -5,8 +5,14 @@ const Footer = () => {
     <footer className="vs-footer">
       <div className="vs-footer-content">
         <div className="vs-footer-section">
-          <h3 className="vs-footer-title">Connect</h3>
           <div className="vs-footer-social-links">
+            <a
+              href="mailto:vartikasharma592@gmail.com"
+              className="vs-footer-social-link"
+              aria-label="Email"
+            >
+              <i className="fas fa-envelope"></i>
+            </a>
             <a
               href="https://wa.me/917018753282"
               className="vs-footer-social-link"

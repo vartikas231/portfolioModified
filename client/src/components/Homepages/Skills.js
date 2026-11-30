@@ -1,5 +1,23 @@
 import React, { useContext } from "react";
 import { DataContext } from "../context/GlobalContext";
+import useSpotlight from "./useSpotlight";
+import SpotlightGlow from "./SpotlightGlow";
+
+const SkillCategory = ({ category, skills }) => {
+  const { ref, onMouseMove } = useSpotlight();
+
+  return (
+    <div className="skill-category spotlight-card" ref={ref} onMouseMove={onMouseMove}>
+      <SpotlightGlow />
+      <h3 className="skill-category-title">{category}</h3>
+      <div className="skill-tags">
+        {skills.map((skill, index) => (
+          <span key={index} className="skill-tag">{skill}</span>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Skills = () => {
   const state = useContext(DataContext);
@@ -12,17 +30,9 @@ const Skills = () => {
   return (
     <div className="main-container">
       <div className="skills">
-        <h2 className="title">Skills</h2>
         <div className="skills-center">
           {skills.map((item) => (
-            <div className="skill-category" key={item._id}>
-              <h3 className="skill-category-title">{item.category}</h3>
-              <div className="skill-tags">
-                {item.skills.map((skill, index) => (
-                  <span key={index} className="skill-tag">{skill}</span>
-                ))}
-              </div>
-            </div>
+            <SkillCategory key={item._id} category={item.category} skills={item.skills} />
           ))}
         </div>
       </div>

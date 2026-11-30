@@ -9,10 +9,9 @@ const SECTION_LABELS = {
   education: "Education & Certifications",
   experience: "Experience",
   projects: "Projects",
-  contact: "Contact",
 };
 
-const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects", "contact"];
+const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects"];
 
 const LayoutAdmin = () => {
   const [order, setOrder] = useState(DEFAULT_ORDER);

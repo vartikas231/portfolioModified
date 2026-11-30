@@ -1,7 +1,6 @@
 import About from "./About";
 import Skills from "./Skills";
 import Projects from "./Projects";
-import Contact from "./Contact";
 import Achievements from "./Experience";
 
 import React, { useContext } from "react";
@@ -11,6 +10,7 @@ import Footer from "./Footer";
 import Education from "./Education";
 import Reveal from "./Reveal";
 import Sidebar from "./Sidebar";
+import CursorGlow from "./CursorGlow";
 import { DataContext } from "../context/GlobalContext";
 
 const SECTION_COMPONENTS = {
@@ -19,10 +19,9 @@ const SECTION_COMPONENTS = {
   education: Education,
   experience: Achievements,
   projects: Projects,
-  contact: Contact,
 };
 
-const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects", "contact"];
+const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects"];
 
 const Main = () => {
   const state = useContext(DataContext);
@@ -32,6 +31,7 @@ const Main = () => {
 
   return (
     <div className="site-layout">
+      <CursorGlow />
       <Sidebar order={order} />
 
       <div className="content-column">
@@ -39,7 +39,7 @@ const Main = () => {
           const SectionComponent = SECTION_COMPONENTS[key];
           if (!SectionComponent) return null;
           return (
-            <Element name={key} id={key} key={key}>
+            <Element name={key} id={key} key={key} className="page-section">
               <Reveal>
                 <SectionComponent />
               </Reveal>

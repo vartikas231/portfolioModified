@@ -10,6 +10,7 @@ const ExperiencesAdmin = () => {
     role: "",
     company: "",
     duration: "",
+    link: "",
     description: "",
     skillsUsed: "",
     achievements: ""
@@ -55,6 +56,7 @@ const ExperiencesAdmin = () => {
         role: "",
         company: "",
         duration: "",
+        link: "",
         description: "",
         skillsUsed: "",
         achievements: ""
@@ -93,6 +95,7 @@ const ExperiencesAdmin = () => {
           <input type="text" name="role" placeholder="Role" onChange={onChangeExperience} value={experience.role} required />
           <input type="text" name="company" placeholder="Company" onChange={onChangeExperience} value={experience.company} required />
           <input type="text" name="duration" placeholder="Duration" onChange={onChangeExperience} value={experience.duration} required />
+          <input type="url" name="link" placeholder="Company website (optional)" onChange={onChangeExperience} value={experience.link} />
           <textarea name="description" placeholder="Description" onChange={onChangeExperience} value={experience.description} required />
           <input type="text" name="skillsUsed" placeholder="Skills Used (comma-separated)" onChange={onChangeExperience} value={experience.skillsUsed} />
           <textarea name="achievements" placeholder="Achievements (one per line)" onChange={onChangeExperience} value={experience.achievements} />
@@ -114,7 +117,12 @@ const ExperiencesAdmin = () => {
                   <i className="fas fa-trash" onClick={() => deleteExperience(item._id)}></i>
                 </div>
                 <div className="admin-single-experience">
-                  <h3>{item.role} at {item.company}</h3>
+                  <h3>
+                    {item.role} at {item.company}
+                    {item.link && (
+                      <a href={item.link} target="_blank" rel="noopener noreferrer"> ↗</a>
+                    )}
+                  </h3>
                   <p>{item.duration}</p>
                   <p>{item.description}</p>
                   <p>Skills: {item.skillsUsed.join(', ')}</p>

@@ -1,6 +1,6 @@
 const layoutSchema = require("../middlewares/models/layoutModel");
 
-const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects", "contact"];
+const DEFAULT_ORDER = ["about", "skills", "education", "experience", "projects"];
 
 // Get the saved section order, creating a default one if none exists yet
 exports.getLayout = async (req, res) => {

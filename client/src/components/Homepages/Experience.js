@@ -1,14 +1,28 @@
 import React, { useContext } from 'react';
 import { DataContext } from "../context/GlobalContext";
+import useSpotlight from "./useSpotlight";
+import SpotlightGlow from "./SpotlightGlow";
 
-const ExperienceCard = ({ role, company, duration, description, skillsUsed, achievements }) => {
+const ExperienceCard = ({ role, company, duration, link, description, skillsUsed, achievements }) => {
+  const { ref, onMouseMove } = useSpotlight();
+
   return (
-    <div className="single-experience">
+    <div className="single-experience spotlight-card" ref={ref} onMouseMove={onMouseMove}>
+      <SpotlightGlow />
       <div className="experience-date">{duration}</div>
       <div className="experience-main">
         <div className="experience-header">
           <div className="role">{role}</div>
-          <div className="company">{company}</div>
+          <div className="company">
+            {link ? (
+              <a href={link} target="_blank" rel="noopener noreferrer" className="company-link">
+                {company}
+                <i className="fas fa-external-link-alt"></i>
+              </a>
+            ) : (
+              company
+            )}
+          </div>
         </div>
         <div className="experience-content">
           <p>{description}</p>
@@ -36,7 +50,6 @@ const Experience = () => {
   if (!Array.isArray(experiences) || experiences.length === 0) {
     return (
       <div className="main-container">
-        <h2 className="title">Experience</h2>
         <p>No experiences found.</p>
       </div>
     );
@@ -44,15 +57,15 @@ const Experience = () => {
 
   return (
     <div className="main-container">
-      <h2 className="title">Experience</h2>
       <div className="experience">
         <div className="experience-center">
-          {experiences.map(({ _id, role, company, duration, description, skillsUsed, achievements }) => (
+          {experiences.map(({ _id, role, company, duration, link, description, skillsUsed, achievements }) => (
             <ExperienceCard
               key={_id}
               role={role}
               company={company}
               duration={duration}
+              link={link}
               description={description}
               skillsUsed={skillsUsed}
               achievements={achievements}
