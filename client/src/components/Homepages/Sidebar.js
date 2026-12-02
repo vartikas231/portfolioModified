@@ -104,9 +104,20 @@ const Sidebar = ({ order }) => {
             <p className="sidebar-tagline">
               Software Engineer building backend &amp; full-stack systems.
             </p>
-            <a href="/resume.pdf" target="_blank" rel="noreferrer" download className="sidebar-resume-link">
-              View Résumé
-            </a>
+            <div className="sidebar-cv-row">
+              <a href="/resume.pdf" target="_blank" rel="noreferrer" download className="sidebar-resume-link">
+                View Résumé
+              </a>
+              <a
+                href="https://github.com/vartikas231"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sidebar-github-link"
+                aria-label="GitHub"
+              >
+                <i className="fab fa-github"></i>
+              </a>
+            </div>
           </div>
 
           <nav>
